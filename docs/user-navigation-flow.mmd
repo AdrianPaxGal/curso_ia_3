@@ -1,0 +1,38 @@
+flowchart TD
+    APP[App]
+    APP --> ROUTE_ROOT["Ruta /"]
+
+    ROUTE_ROOT --> LAYOUT[AppLayout]
+    LAYOUT --> HEADER[TopAppBar]
+    LAYOUT --> MAIN[TaskDashboard]
+
+    MAIN --> LIST_SECTION[TaskListSection]
+    MAIN --> EMPTY_SECTION[EmptyState]
+    MAIN --> CREATE_ACTION[CreateTaskButton]
+
+    LIST_SECTION --> TASK_LIST[TaskList]
+    TASK_LIST --> TASK_ITEM[TaskItem]
+    TASK_ITEM --> COMPLETE_ACTION[ToggleCompletedAction]
+    TASK_ITEM --> DELETE_ACTION[DeleteTaskAction]
+
+    CREATE_ACTION --> FORM_DIALOG[TaskFormDialog]
+    FORM_DIALOG --> FORM_SECTION[TaskForm]
+    FORM_DIALOG --> ICE_INPUTS[IceManualInputs]
+    FORM_DIALOG --> AI_PANEL[AiSuggestionPanel]
+    FORM_DIALOG --> FORM_ACTIONS[DialogActions]
+
+    FORM_SECTION --> TITLE_FIELD[TitleTextField]
+    FORM_SECTION --> DESCRIPTION_FIELD[DescriptionTextField]
+    AI_PANEL --> ESTIMATE_ACTION[EstimateIceButton]
+    AI_PANEL --> LOADING_STATE[LoadingState]
+    AI_PANEL --> ERROR_STATE[ErrorMessage]
+    AI_PANEL --> SUGGESTION_REVIEW[IceSuggestionReview]
+    ICE_INPUTS --> ICE_SCORE[IceScore]
+
+    FORM_ACTIONS --> CANCEL_ACTION[Cancel]
+    FORM_ACTIONS --> CONFIRM_ACTION[ConfirmTask]
+    CONFIRM_ACTION --> SUMMARY_DIALOG[TaskSummaryDialog]
+    SUMMARY_DIALOG --> BACK_TO_LIST[ReturnToTaskDashboard]
+
+    EMPTY_SECTION --> CREATE_ACTION
+    BACK_TO_LIST --> MAIN

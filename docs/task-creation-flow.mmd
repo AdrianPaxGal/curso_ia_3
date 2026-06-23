@@ -1,0 +1,39 @@
+flowchart TD
+    A([Usuario entra en la app]) --> B[TaskDashboard]
+    B --> C{Hay tareas en la sesion?}
+    C -->|No| D[EmptyState]
+    C -->|Si| E[TaskList ordenada por ICE]
+    D --> F[Boton Crear tarea]
+    E --> F
+
+    F --> G[TaskFormDialog]
+    G --> H[Completar titulo]
+    H --> I[Completar descripcion opcional]
+    I --> J{Solicitar sugerencia ICE?}
+
+    J -->|No| K[Introducir Impacto, Confianza y Esfuerzo manualmente]
+    J -->|Si| L[Boton Estimar ICE con IA]
+    L --> M[Estado loading en boton y panel]
+    M --> N[aiService estima Impacto, Confianza y Esfuerzo]
+    N --> O{Respuesta valida?}
+
+    O -->|No| P[Mostrar ErrorMessage recuperable]
+    P --> K
+    O -->|Si| Q[AiSuggestionPanel]
+    Q --> R[Mostrar Impacto, Confianza, Esfuerzo e ICE calculado]
+    R --> S{Usuario ajusta valores?}
+
+    S -->|Si| T[Editar valores ICE manualmente]
+    S -->|No| U[Conservar sugerencia IA]
+    T --> V[Recalcular ICE]
+    K --> V
+    U --> V
+
+    V --> W{Formulario valido?}
+    W -->|No| X[Mostrar errores de validacion]
+    X --> G
+    W -->|Si| Y[Confirmar tarea]
+    Y --> Z[TaskSummaryDialog]
+    Z --> AA[Guardar en estado de sesion]
+    AA --> AB[Volver a TaskDashboard]
+    AB --> E

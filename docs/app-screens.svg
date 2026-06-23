@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">Pantallas principales del Gestor de Tareas ICE</title>
+  <desc id="desc">Wireframe visual basado en Material UI con dashboard, listado, formulario, panel de IA y resumen confirmado.</desc>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .screen { fill: #ffffff; stroke: #d7dde8; stroke-width: 1; rx: 8; filter: url(#shadow); }
+      .appbar { fill: #1976d2; }
+      .primary { fill: #1976d2; }
+      .primaryText { fill: #ffffff; }
+      .surface { fill: #ffffff; stroke: #d7dde8; stroke-width: 1; rx: 8; }
+      .soft { fill: #eef4ff; stroke: #bbd4ff; stroke-width: 1; rx: 8; }
+      .success { fill: #2e7d32; }
+      .warning { fill: #ed6c02; }
+      .danger { fill: #d32f2f; }
+      .muted { fill: #5f6b7a; }
+      .line { stroke: #d7dde8; stroke-width: 1; }
+      .text { fill: #1f2937; font-family: Arial, Helvetica, sans-serif; }
+      .small { font-size: 13px; }
+      .body { font-size: 15px; }
+      .label { font-size: 12px; fill: #5f6b7a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .sectionTitle { font-size: 16px; font-weight: 700; }
+      .buttonText { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .outlineButtonText { font-size: 13px; font-weight: 700; fill: #1976d2; }
+      .chipText { font-size: 12px; font-weight: 700; }
+      .field { fill: #ffffff; stroke: #9aa7b8; stroke-width: 1.2; rx: 4; }
+      .button { fill: #1976d2; rx: 4; }
+      .outlineButton { fill: #ffffff; stroke: #1976d2; stroke-width: 1.2; rx: 4; }
+      .fab { fill: #1976d2; }
+      .icon { fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1100"/>
+
+  <text class="text title" x="48" y="48">Gestor de Tareas ICE - estructura visual Material UI</text>
+  <text class="text body muted" x="48" y="75">Pantallas y estados clave para crear una tarea, estimar ICE con IA, revisar valores y confirmar.</text>
+
+  <!-- Main layout -->
+  <g transform="translate(48 115)">
+    <text class="text sectionTitle" x="0" y="-18">1. TaskDashboard / Layout principal</text>
+    <rect class="screen" x="0" y="0" width="700" height="420"/>
+    <rect class="appbar" x="0" y="0" width="700" height="56" rx="8"/>
+    <text class="text primaryText sectionTitle" x="24" y="35">Gestor de Tareas ICE</text>
+    <rect class="outlineButton" x="535" y="13" width="140" height="30"/>
+    <text class="outlineButtonText" x="558" y="33">Crear tarea</text>
+
+    <text class="text title" x="28" y="94">Tareas priorizadas</text>
+    <text class="text small muted" x="28" y="118">Ordenadas por puntuacion ICE de mayor a menor</text>
+
+    <rect class="surface" x="28" y="145" width="644" height="70"/>
+    <text class="text body" x="48" y="173">Revisar onboarding de cliente</text>
+    <text class="text small muted" x="48" y="196">Pendiente</text>
+    <rect class="soft" x="526" y="160" width="62" height="28"/>
+    <text class="text chipText primary" x="543" y="179">ICE 54</text>
+    <circle cx="624" cy="174" r="13" fill="#ffffff" stroke="#9aa7b8"/>
+    <path d="M618 174 L623 179 L631 168" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>
+
+    <rect class="surface" x="28" y="228" width="644" height="70"/>
+    <text class="text body" x="48" y="256">Actualizar copy de pagina inicial</text>
+    <text class="text small muted" x="48" y="279">Completada</text>
+    <rect class="soft" x="526" y="243" width="62" height="28"/>
+    <text class="text chipText primary" x="543" y="262">ICE 32</text>
+    <circle cx="624" cy="257" r="13" fill="#2e7d32"/>
+    <path d="M618 257 L623 262 L631 251" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+    <rect class="surface" x="28" y="315" width="644" height="72"/>
+    <text class="text body" x="48" y="343">Investigar nueva libreria de graficos</text>
+    <text class="text small muted" x="48" y="366">Pendiente</text>
+    <rect class="soft" x="526" y="330" width="62" height="28"/>
+    <text class="text chipText primary" x="543" y="349">ICE 18</text>
+    <circle cx="624" cy="344" r="13" fill="#ffffff" stroke="#9aa7b8"/>
+
+    <circle class="fab" cx="650" cy="370" r="26"/>
+    <path class="icon" d="M650 358 V382 M638 370 H662"/>
+  </g>
+
+  <!-- Empty state -->
+  <g transform="translate(800 115)">
+    <text class="text sectionTitle" x="0" y="-18">2. EmptyState</text>
+    <rect class="screen" x="0" y="0" width="340" height="260"/>
+    <rect class="appbar" x="0" y="0" width="340" height="50" rx="8"/>
+    <text class="text primaryText body" x="18" y="31">Gestor de Tareas ICE</text>
+    <circle cx="170" cy="112" r="34" fill="#eef4ff" stroke="#bbd4ff"/>
+    <path d="M153 112 H187 M170 95 V129" stroke="#1976d2" stroke-width="4" stroke-linecap="round"/>
+    <text class="text sectionTitle" x="90" y="171">Aun no hay tareas</text>
+    <text class="text small muted" x="58" y="196">Crea la primera tarea priorizada con ICE</text>
+    <rect class="button" x="102" y="214" width="136" height="34"/>
+    <text class="buttonText" x="128" y="236">Crear tarea</text>
+  </g>
+
+  <!-- Form dialog -->
+  <g transform="translate(48 610)">
+    <text class="text sectionTitle" x="0" y="-18">3. TaskFormDialog / Formulario de creacion-edicion</text>
+    <rect class="screen" x="0" y="0" width="500" height="390"/>
+    <text class="text title" x="28" y="42">Crear tarea</text>
+    <text class="text small muted" x="28" y="66">Define la tarea y estima su prioridad ICE</text>
+
+    <text class="text label" x="28" y="105">Titulo</text>
+    <rect class="field" x="28" y="116" width="444" height="44"/>
+    <text class="text small muted" x="44" y="144">Ej. Preparar propuesta para cliente</text>
+
+    <text class="text label" x="28" y="190">Descripcion</text>
+    <rect class="field" x="28" y="201" width="444" height="86"/>
+    <text class="text small muted" x="44" y="230">Contexto, objetivo y dificultad esperada...</text>
+
+    <text class="text label" x="28" y="318">Valores ICE</text>
+    <rect class="field" x="28" y="329" width="90" height="42"/>
+    <text class="text small muted" x="52" y="355">Impacto</text>
+    <rect class="field" x="138" y="329" width="100" height="42"/>
+    <text class="text small muted" x="158" y="355">Confianza</text>
+    <rect class="field" x="258" y="329" width="90" height="42"/>
+    <text class="text small muted" x="281" y="355">Esfuerzo</text>
+    <rect class="soft" x="370" y="329" width="102" height="42"/>
+    <text class="text chipText primary" x="393" y="355">ICE --</text>
+
+    <rect class="outlineButton" x="188" y="26" width="132" height="34"/>
+    <text class="outlineButtonText" x="211" y="48">Cancelar</text>
+    <rect class="button" x="336" y="26" width="136" height="34"/>
+    <text class="buttonText" x="358" y="48">Confirmar</text>
+  </g>
+
+  <!-- AI suggestion panel -->
+  <g transform="translate(590 610)">
+    <text class="text sectionTitle" x="0" y="-18">4. AiSuggestionPanel / Revision de sugerencia IA</text>
+    <rect class="screen" x="0" y="0" width="450" height="390"/>
+    <text class="text title" x="28" y="42">Sugerencia ICE por IA</text>
+    <text class="text small muted" x="28" y="66">Valores editables antes de confirmar</text>
+
+    <rect class="button" x="28" y="92" width="170" height="36"/>
+    <text class="buttonText" x="51" y="115">Estimar ICE con IA</text>
+    <rect class="outlineButton" x="214" y="92" width="118" height="36"/>
+    <text class="outlineButtonText" x="243" y="115">Reintentar</text>
+
+    <rect class="soft" x="28" y="154" width="394" height="150"/>
+    <text class="text sectionTitle" x="52" y="187">Resultado sugerido</text>
+    <text class="text body" x="52" y="222">Impacto: 8</text>
+    <text class="text body" x="182" y="222">Confianza: 7</text>
+    <text class="text body" x="330" y="222">Esfuerzo: 4</text>
+    <rect class="primary" x="52" y="250" width="110" height="38" rx="4"/>
+    <text class="buttonText" x="78" y="274">ICE 14.0</text>
+    <text class="text small muted" x="182" y="274">Revision manual disponible</text>
+
+    <rect class="surface" x="28" y="324" width="394" height="42"/>
+    <circle class="warning" cx="52" cy="345" r="9"/>
+    <text class="text small" x="72" y="349">Si la IA falla, continuar con valores manuales.</text>
+  </g>
+
+  <!-- Confirmed summary -->
+  <g transform="translate(1085 610)">
+    <text class="text sectionTitle" x="0" y="-18">5. TaskSummaryDialog / Tarea confirmada</text>
+    <rect class="screen" x="0" y="0" width="440" height="390"/>
+    <circle class="success" cx="220" cy="70" r="32"/>
+    <path d="M205 70 L216 81 L237 58" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <text class="text title" x="122" y="128">Tarea confirmada</text>
+    <text class="text small muted" x="96" y="154">La tarea se agrego al listado priorizado</text>
+
+    <rect class="surface" x="34" y="185" width="372" height="118"/>
+    <text class="text body" x="58" y="218">Preparar propuesta para cliente</text>
+    <text class="text small muted" x="58" y="244">Pendiente</text>
+    <rect class="soft" x="58" y="263" width="88" height="28"/>
+    <text class="text chipText primary" x="78" y="282">ICE 14.0</text>
+    <text class="text small muted" x="170" y="282">I 8 / C 7 / E 4</text>
+
+    <rect class="outlineButton" x="72" y="330" width="130" height="36"/>
+    <text class="outlineButtonText" x="103" y="353">Crear otra</text>
+    <rect class="button" x="220" y="330" width="148" height="36"/>
+    <text class="buttonText" x="249" y="353">Ver listado</text>
+  </g>
+
+  <!-- Flow hint line -->
+  <path d="M748 325 C780 325 770 735 548 775" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M548 805 C575 805 575 805 590 805" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M1040 805 C1060 805 1060 805 1085 805" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>
