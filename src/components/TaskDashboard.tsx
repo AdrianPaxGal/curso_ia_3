@@ -1,8 +1,9 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
-import type { Task } from '../types/task';
+import type { Task, TaskInput } from '../types/task';
 import { buildTaskIceScore } from '../utils/ice';
 import { CreateTaskButton } from './CreateTaskButton';
+import { TaskFormDialog } from './TaskFormDialog';
 import { TaskListSection } from './TaskListSection';
 
 const INITIAL_TASKS: Task[] = [
@@ -44,6 +45,30 @@ const INITIAL_TASKS: Task[] = [
 // TaskDashboard coordinates session task state and the main workspace.
 export function TaskDashboard() {
   const [tasks, setTasks] = useState<Task[]>(INITIAL_TASKS);
+  const [isTaskFormOpen, setIsTaskFormOpen] = useState(false);
+
+  // handleOpenTaskForm starts the manual task creation flow.
+  const handleOpenTaskForm = () => {
+    setIsTaskFormOpen(true);
+  };
+
+  // handleCloseTaskForm exits the manual task creation flow without saving.
+  const handleCloseTaskForm = () => {
+    setIsTaskFormOpen(false);
+  };
+
+  // handleCreateTask adds the reviewed task to the current session list.
+  const handleCreateTask = (taskInput: TaskInput) => {
+    const createdTask: Task = {
+      ...taskInput,
+      completed: false,
+      createdAt: new Date().toISOString(),
+      iceScore: buildTaskIceScore(taskInput),
+      id: `task-${Date.now()}`,
+    };
+
+    setTasks((currentTasks) => [createdTask, ...currentTasks]);
+  };
 
   // handleToggleCompleted switches a task between pending and completed.
   const handleToggleCompleted = (taskId: string) => {
@@ -80,13 +105,20 @@ export function TaskDashboard() {
             Ordena tu trabajo con Impacto, Confianza y Esfuerzo.
           </Typography>
         </Box>
-        <CreateTaskButton />
+        <CreateTaskButton onClick={handleOpenTaskForm} />
       </Box>
 
       <TaskListSection
+        onCreateTask={handleOpenTaskForm}
         onDeleteTask={handleDeleteTask}
         onToggleCompleted={handleToggleCompleted}
         tasks={tasks}
+      />
+
+      <TaskFormDialog
+        onClose={handleCloseTaskForm}
+        onCreateTask={handleCreateTask}
+        open={isTaskFormOpen}
       />
     </Stack>
   );
